@@ -1,0 +1,11 @@
+# Princess Rahma on Netlify. Netlify detects Next.js automatically and installs its own runtime;
+# nothing else needs to be configured for the site to build.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # These three values are public by design (they are sent to every visitor's browser), so Netlify's
+  # secret scanner must not treat them as secrets. The database password and service keys are never used by this site.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,NEXT_PUBLIC_SITE_URL"

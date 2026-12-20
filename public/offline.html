@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>You're offline | Princess Rahma</title>
+<style>
+:root{color-scheme:light}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,#fcf7f3,#f8e8e6);color:#2d1c26;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;text-align:center}
+main{max-width:420px}
+svg{width:88px;height:88px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:40px;line-height:1.2;margin:14px 0 10px}
+p{margin:0 0 24px;line-height:1.7;color:#6b5762}
+button{background:#a1406a;color:#fff;border:0;border-radius:999px;padding:14px 28px;font:600 15px system-ui,sans-serif;cursor:pointer}
+button:focus-visible{outline:3px solid #bd9a5f;outline-offset:3px}
+</style></head><body><main>
+<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5" fill="#fffbf9" stroke="#bd9a5f" stroke-width="1.5"/><g transform="translate(22 23)"><g fill="#a1406a" fill-opacity=".78"><ellipse cy="-11" rx="4.2" ry="10.5"/><ellipse cy="-11" rx="4.2" ry="10.5" transform="rotate(90)"/><ellipse cy="-11" rx="4.2" ry="10.5" transform="rotate(180)"/><ellipse cy="-11" rx="4.2" ry="10.5" transform="rotate(270)"/></g><g fill="#f6d3d9"><ellipse cy="-11" rx="4.2" ry="10.5" transform="rotate(45)"/><ellipse cy="-11" rx="4.2" ry="10.5" transform="rotate(135)"/><ellipse cy="-11" rx="4.2" ry="10.5" transform="rotate(225)"/><ellipse cy="-11" rx="4.2" ry="10.5" transform="rotate(315)"/></g><circle r="3.6" fill="#e6c98d"/></g></svg>
+<h1 id="t">You're offline</h1>
+<p id="p">Princess Rahma needs an internet connection to show services, prices and appointments. Please check your connection and try again.</p>
+<button id="b" type="button" onclick="location.reload()">Try again</button>
+</main>
+<script>
+// The page cannot know the visitor's language from its address, so it uses the saved choice, then the phone's language.
+var text={
+ en:["You're offline | Princess Rahma","You're offline","Princess Rahma needs an internet connection to show services, prices and appointments. Please check your connection and try again.","Try again"],
+ ar:["لا يوجد اتصال | الأميرة رحمة","لا يوجد اتصال بالإنترنت","يحتاج موقع الأميرة رحمة إلى اتصال بالإنترنت لعرض الخدمات والأسعار والمواعيد. يرجى التحقق من اتصالك والمحاولة مرة أخرى.","إعادة المحاولة"],
+ fr:["Hors connexion | Princess Rahma","Vous êtes hors connexion","Princess Rahma a besoin d’une connexion Internet pour afficher les services, les prix et les rendez-vous. Vérifiez votre connexion et réessayez.","Réessayer"]};
+var m=document.cookie.match(/(?:^|; )pr_lang=(ar|fr|en)/), l=m?m[1]:(navigator.language||"en").slice(0,2).toLowerCase();
+if(!text[l]) l="en";
+document.documentElement.lang=l; document.documentElement.dir=l==="ar"?"rtl":"ltr"; document.title=text[l][0];
+document.getElementById("t").textContent=text[l][1]; document.getElementById("p").textContent=text[l][2]; document.getElementById("b").textContent=text[l][3];
+</script></body></html>
