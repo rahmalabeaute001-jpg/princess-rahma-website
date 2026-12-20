@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { createClient, hasSupabase } from '@/lib/supabase/client';
 import { safeNext } from '@/lib/site';
 import { useI18n } from '@/components/i18n-provider';
@@ -9,7 +9,7 @@ import { authError } from '@/lib/i18n/auth-errors';
 type Mode = 'in' | 'up' | 'reset';
 export function LoginForm() {
   const { t, path } = useI18n();
-  const router = useRouter();
+
   const params = useSearchParams();
   const next = safeNext(params.get('next'), path('/account/appointments'));
   const [mode, setMode] = useState<Mode>(params.get('mode') === 'up' ? 'up' : 'in');
@@ -28,12 +28,13 @@ export function LoginForm() {
     if (mode === 'in') {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) { setFailed(true); setMessage(authError(error, t)); setBusy(false); return; }
-      router.push(next); router.refresh(); return;
+      window.location.assign(next);
+      return;
     }
     if (mode === 'up') {
       const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { full_name: String(fd.get('name') || '').trim() }, emailRedirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next)}` } });
       if (error) { setFailed(true); setMessage(authError(error, t)); }
-      else if (data.session) { router.push(next); router.refresh(); return; }
+      else if (data.session) { window.location.assign(next); return; }
       else setMessage(t.auth.created);
     } else {
       await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${origin}/auth/callback?next=${encodeURIComponent(path('/account/update-password'))}` });
